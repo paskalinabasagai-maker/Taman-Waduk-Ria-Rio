@@ -1,0 +1,337 @@
+/* =========================================================
+   Stylesheet Utama: Taman Waduk Ria Rio
+   Palet warna selaras dengan logo & foto taman
+   ========================================================= */
+
+:root {
+  /* Warna utama dari logo (hijau pohon & daun) */
+  --primary: #1b6b3a;
+  --primary-dark: #0e4a28;
+  --primary-light: #e2f1e8;
+
+  /* Warna aksen dari logo (biru waduk) */
+  --accent: #0077b6;
+  --accent-light: #e0f2fe;
+
+  /* Warna netral & permukaan */
+  --bg: #f4f8f5;
+  --surface: #ffffff;
+  --text: #1c2e24;
+  --text-muted: #4b6355;
+  --border: #d4e2d9;
+  --shadow: 0 6px 20px rgba(14, 74, 40, 0.08);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header & Navigasi */
+.site-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 70%, var(--accent) 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(14, 74, 40, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.brand-title {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  display: block;
+  font-size: 0.82rem;
+  color: #d1fae5;
+  font-weight: 400;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  display: inline-block;
+  color: #f0fdf4;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1.05rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Hero Banner (Beranda) */
+.hero {
+  position: relative;
+  max-width: 1120px;
+  width: calc(100% - 3rem);
+  margin: 1.75rem auto 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background-color: var(--primary-dark);
+}
+
+.hero img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.78);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.25rem;
+  background: linear-gradient(to top, rgba(14, 74, 40, 0.88), rgba(0, 119, 182, 0.15) 60%, transparent);
+  color: #ffffff;
+}
+
+.hero-overlay h2 {
+  font-size: 2.1rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.25;
+}
+
+.hero-overlay p {
+  max-width: 650px;
+  color: #e6f4ea;
+  font-size: 1.05rem;
+}
+
+/* Konten Utama */
+.container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem;
+  flex: 1;
+}
+
+.page-title {
+  font-size: 1.9rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.45rem;
+}
+
+.page-desc {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  font-size: 1.02rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2,
+.card h3 {
+  color: var(--primary-dark);
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  color: var(--text-muted);
+}
+
+/* Galeri Foto */
+.section-heading {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid var(--accent-light);
+  position: relative;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 72px;
+  height: 3px;
+  background-color: var(--accent);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.gallery-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(14, 74, 40, 0.14);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item figcaption {
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border-top: 2px solid var(--primary-light);
+}
+
+/* Daftar Fasilitas */
+.facility-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.facility-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* Embed Video & Peta */
+.media-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #0e4a28;
+  margin-bottom: 2rem;
+}
+
+.media-wrapper-map {
+  margin-bottom: 0;
+}
+
+.media-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Kontak Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.contact-info p {
+  margin-bottom: 0.95rem;
+  color: var(--text);
+}
+
+.contact-info strong {
+  color: var(--accent);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--primary-dark);
+  color: #dcfce7;
+  text-align: center;
+  padding: 1.35rem 1rem;
+  margin-top: auto;
+  font-size: 0.92rem;
+  border-top: 3px solid var(--accent);
+}
